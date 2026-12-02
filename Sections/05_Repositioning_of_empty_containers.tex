@@ -28,6 +28,18 @@ All empty containers are equal, and the goal is to reposition them so that every
 \end{material}
 
 \answer
+We consider a graph $G = (V,E)$ where V is nodes: {A,B,C,D,E,F} and E is the edges. Each edge e has a cost $c_{ij}$ and a capacity $u_{ij}$. Each node has a current inventory of empty containers $h_i$ and we want to write a model that ensures the same amount of containers at each node. This means each node has a demand $b_i$ of the average amount of empty containers across the nodes minus their current inventory:
+$$b_i=\frac{\sum_{i=1}^{6}h_i}{6}-h_i$$
+
+We want to distribute them using a minimum cost flow problem to ensure the lowest cost:
+
+$$min \space \sum_{i,j\in E}c_{ij}\cdot\ x_{ij}$$
+$$s.t.\space f_x(i)=b_i \space i \in V$$
+$$0\leq x_{ij} \leq u_{ij} \space (i,j) \in E$$
+
+Where 
+
+$$f_x(i)=\sum_{(j,i)\in E}x_{ji}-\sum_{(i,j)\in E}x_{ij}$$
 % Write your answer here.
 
 
