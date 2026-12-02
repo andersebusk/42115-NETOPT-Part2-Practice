@@ -1,0 +1,53 @@
+\section{Repositioning of empty containers}
+
+Instance: \textsc{EuroNet} (figure on p.~9 of the assignment). The inventory of empty containers is
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+node & $A$ & $B$ & $C$ & $D$ & $E$ & $F$ \\ \hline
+inventory & 9 & 5 & 3 & 8 & 4 & 1
+\end{tabular}
+\end{center}
+
+All empty containers are equal, and the goal is to reposition them so that every node ends up with the same number of empty containers.
+
+% ---------------------------------------------------------------------------
+\question{17}
+
+\begin{task}
+(3 point) Formulate the repositioning of empty containers as a \emph{minimum cost flow problem}. Define the graph and the demands in each node.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 8 slides, \texttt{lecture08\_mincost1\_slides.pdf}: slides 2--4 (terminology and definition, demands $b_i$), slides 5--7 (transportation, shortest path and max flow as special cases), slide 35 (tips and tricks).
+    \item Supplementary Notes, chapter 7 introduction (PDF pp.~123--127).
+    \item Exercises, week 8 (pp.~29--30) and week 9, assignment 3 (p.~32).
+    \item Same type of exam question, to try afterwards: 2018 P3, 2019 P9, 2022 P7, 2023 P15, 2025 P7 (2025 uses \textsc{EuroNet} with a lower bound).
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{18}
+
+\begin{task}
+(4 point) Solve (by hand) the \textsc{EuroNet} repositioning problem, using a network algorithm (not a MIP-solver). State which algorithm you use, and give sufficient details to make it possible to follow your calculations. Report the optimal solution.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Finding a first feasible flow: lecture 6 slides, \texttt{lecture06\_maxflow1\_slides.pdf}, slide 33 (multiple sources and sinks).
+    \item Lecture 8 slides: slides 11--12 (optimality conditions), 13--16 (residual graph), 17--22 (negative cost circuits, augmenting circuit algorithm, worked example), 23--25 (termination and complexity).
+    \item Lecture 9 slides, \texttt{lecture09\_mincost2\_slides.pdf}: slides 4--13 (tree solutions and potentials), 18--26 (network simplex for min cost flow, worked example).
+    \item Supplementary Notes \S7.1 optimality conditions (PDF pp.~127--130) and \S7.2--7.3 network simplex (PDF pp.~131--140).
+    \item Worked solutions: \texttt{week8-solution.pdf} (augmenting circuit) and \texttt{week9-solution.pdf} (network simplex).
+    \item Same type of exam question: 2017 P6--7, 2018 P4, 2019 P10, 2021 P14, 2022 P8--9, 2023 P16, 2024 P12--13, 2025 P8.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.

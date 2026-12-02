@@ -1,0 +1,282 @@
+\section{Flowing containers}
+
+Instance: \textsc{BalticLine} (figure on p.~10 of the assignment). The edge formulation (1)--(7) is on p.~11, the path formulation (8)--(12) on p.~12 and the restricted master problem (13) on p.~13. The commodities are
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$k$ & $s_k$ & $t_k$ & $d_k$ \\ \hline
+1 & $A$ & $C$ & 2 \\
+2 & $E$ & $C$ & 1 \\
+3 & $B$ & $A$ & 3
+\end{tabular}
+\end{center}
+
+Models can be written in CPLEX LP format in the folder \texttt{Models/} and solved with
+\texttt{julia +release Models/solve\_lp.jl Models/<file>.lp} (add \texttt{--relax} for the LP-relaxation of an IP). The script prints the objective, the variables and the dual values.
+
+% ---------------------------------------------------------------------------
+\question{19}
+
+\begin{task}
+(3 point) Write up the edge formulation for \textsc{BalticLine} and solve it as an LP-problem by use of CPLEX. Enclose the CPLEX model and CPLEX solution. Report the selected route of each container in a table.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides, \texttt{lecture10\_multicommodity1\_slides.pdf}: slide 2 (terminology), slide 5 (edge formulation), slide 6 (variants), slides 7--8 (structure of the LP model, fractional solutions).
+    \item Assignment p.~11 (model (1)--(7)) and p.~15 (tips: binary variables, bounds, printing a model).
+    \item \texttt{Litterature/lpinfo.pdf} (the CPLEX LP file format).
+    \item Exercises, week 10 (pp.~33--35).
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{20}
+
+\begin{task}
+(1 point) Solve the edge formulation for \textsc{BalticLine} as an IP-problem. Enclose the CPLEX model and CPLEX solution. Report the selected route of each container in a table.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Same material as Question 19.
+    \item Assignment p.~15, ``Binary variables''.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{21}
+
+\begin{task}
+(1 point) Compare the IP and LP solution, and discuss whether the LP-relaxation provides a good lower bound. (As a rule of thumb, less than 1\% is an excellent bound, less than 5\% is a good bound, between 5 and 20\% is a usable bound.)
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slide 8 (fractional solutions).
+    \item The edge formulation (1)--(7), assignment p.~11.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{22}
+
+\begin{task}
+(3 point) For each commodity $k$ in \textsc{BalticLine}, write up a table with all possible simple routes from $s_k$ to $t_k$ through the graph $G=(V,E,c,u)$. A route may only use edges $(i,j)$ where the capacity $u_{ij}$ is at least $d_k$ units. For commodity $k$ and each feasible route, state the corresponding cost of sending the $d_k$ units. (\textbf{hint:} There should be 10 distinct routes, since no cycles are allowed.)
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 12--13 (example, all possible paths).
+    \item Same type of exam question: 2020 P14, 2022 P16, 2023 P17, 2025 P11.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{23}
+
+\begin{task}
+Write up the path formulation (9)--(12) of \textsc{BalticLine}. You can use CPLEX format.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 14--15 (path formulation, path model).
+    \item Assignment p.~12 (model (8)--(12)).
+    \item Same type of exam question: 2020 P15, 2021 P16, 2025 P12.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{24}
+
+\begin{task}
+Solve the path formulation of \textsc{BalticLine} to IP-optimality with CPLEX and report the solution value. Enclose the model.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 15--16 (path model).
+    \item Assignment p.~15, ``Binary variables''.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{25}
+
+\begin{task}
+Solve the path formulation of \textsc{BalticLine} to LP-optimality with CPLEX and report the lower bound. Enclose the model.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 15--16 (path model).
+    \item Compare with your answer to Question 21.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{26}
+
+\begin{task}
+(3 point) Write up an equation stating how the reduced cost of a route $r$ can be calculated. Next, calculate the reduced cost of all routes from Question 22 given the above dual variables. Indicate the route $r\in R_1\cup\dots\cup R_m$ having the most negative reduced cost.
+
+\smallskip
+The dual variables of the restricted master problem (13) are $y_{ij}=0$ for all $(i,j)\in E$, $y'_{BC}=11$, $y'_{DC}=16$, $\bar y_1=0$, $\bar y_2=0$ and $\bar y_3=36$. The objective value is $z=79$.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 17--18 (first iteration, calculating reduced costs), and slides 21 and 24 (the same in later iterations).
+    \item Lecture 3 slides, \texttt{lecture03\_fixtransport\_slides.pdf}: slides 25--27 (restricted master problem, reduced cost of a column, pricing problem).
+    \item LP duality: lecture 2 slides 7--8 (dual, complementary slackness), or Supplementary Notes chapter 2 (PDF pp.~14--30).
+    \item Same type of exam question: 2015 P5, 2016 P9, 2017 P13, 2018 P9, 2021 P17, 2025 P13.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{27}
+
+\begin{task}
+(2 point) For a given commodity $k$ describe how a route with most negative reduced cost can be found using a shortest path algorithm. Describe how the edge costs can be calculated, and discuss whether they can become negative. Which algorithm can you use to solve the shortest path problem?
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 19, 22 and 25 (the pricing problem as a shortest path problem).
+    \item Lecture 4 slides, \texttt{lecture04\_shortestpath\_slides.pdf}: slides 12--15 (Bellman-Ford), 18--25 (Dijkstra, and what happens with negative edges), 28--29 (label setting versus label correcting).
+    \item Lecture 5 slides, \texttt{lecture05\_resource\_spp\_slides.pdf}: slides 25--26 (elementary shortest path).
+    \item \texttt{lecture05\_IrnichDesaulniers.pdf}, PDF pp.~6--7 (elementary paths and their complexity).
+    \item Same type of exam question: 2018 P12, 2019 P11, 2020 P16, 2022 P17, 2023 P18, 2025 P13--14.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{28}
+
+\begin{task}
+(2 point) Draw the network for each commodity $k$ (nodes, edges, costs, start-node, end-node), and report the optimal solution to the shortest-path problem as well as the reduced cost. (You can use the Julia code to solve the shortest-path problem. The code is found in the same directory at CN inside as the project assignment.)
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item \texttt{Project assignment/elementary-shortest-path.jl} (the Julia code mentioned in the question).
+    \item Lecture 10 slides 19, 22 and 25; lecture 5 slide 25.
+    \item Same type of exam question: 2019 P11, 2022 P17--18, 2023 P18--19.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{29}
+
+\begin{task}
+(1 point) Extend the restricted master problem (13) with the new route. Solve the new problem to LP-optimality with CPLEX and report the dual variables.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slide 20 (second iteration).
+    \item Assignment p.~13 (model (13)) and p.~15 (``Bounds'' and ``Checking your calculations in column generation'').
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{30}
+
+\begin{task}
+(5 point) Repeat the process of adding new promising routes to the restricted master model until no more routes with negative reduced cost can be added to the model. For each iteration, find the route with most negative reduced cost, using a shortest path algorithm. In each iteration write up the restricted master problem, and report the primal and dual variables as well as the objective. (\textbf{Hint:} You do not need to draw the graphs, just describe in words which modifications were made to the graph. Also, you do not need to describe how the shortest path problem was solved. Just report the shortest path and its cost. You can use the Julia code to find the paths.)
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 17--26 (three complete iterations of an example, and a summary).
+    \item Lecture 11 slides, \texttt{lecture11\_multicommodity2\_slides.pdf}: slides 6--7 (Dantzig-Wolfe and delayed column generation).
+    \item Lecture 3 slides 34--45 (another column generation run, step by step).
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{31}
+
+\begin{task}
+(1 point) Discuss how many routes were added in the column generation approach and compare it to the total number of routes.
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 26--27 (column generation, summary and advantages).
+    \item Lecture 3 slide 45.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.
+
+
+% ---------------------------------------------------------------------------
+\question{32}
+
+\begin{task}
+(5 point) \textbf{Theoretical question.} Prove that (in general) you will find tighter bounds by solving the LP-relaxation of the path formulation than solving the LP-relaxation of the edge formulation. (\textbf{Hint:} you need to show that any feasible solution to the LP-relaxed path formulation also is a feasible solution to the LP-relaxed edge formulation. Moreover you should show that at least one instance exists for which the path formulation gives tighter bounds than the edge formulation.)
+\end{task}
+
+\begin{material}
+\begin{itemize}[nosep,leftmargin=*]
+    \item Lecture 10 slides 5, 8 and 14--15 (edge formulation, fractional solutions, path formulation).
+    \item Lecture 11 slides 4--7 (compact formulation versus Dantzig-Wolfe).
+    \item Lecture 3 slides 20--24 (solving large LP problems).
+    \item \texttt{lecture10-11\_multicomflow-Ahuja-Magnanti-Orlin.pdf} (scanned): the path flow formulation and flow decomposition.
+    \item The definition of $R_k$ in the assignment, p.~12.
+\end{itemize}
+\end{material}
+
+\answer
+% Write your answer here.

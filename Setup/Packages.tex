@@ -1,0 +1,58 @@
+%----------------basic packages----------------
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=2.54cm,right=2.54cm,top=2.54cm,bottom=2.54cm]{geometry}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage[shortlabels]{enumitem}
+\usepackage{verbatim}                           % \verbatiminput for solver models and output
+\graphicspath{{Images/}}
+
+%--------------math packages------------------
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{mathtools}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+%----------------tables-------------------------
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{booktabs}
+
+%----------------links----------------
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+
+%----------------header-&-footer----------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\coursenumber}
+\rhead{\coursename}
+\rfoot{Page \thepage{} of \pageref{LastPage}}
+\lfoot{\today}
+
+%----------------boxes----------------
+\usepackage[most]{tcolorbox}
+% The question as stated in the assignment
+\newtcolorbox{task}{colback=gray!6,colframe=gray!45,boxrule=0.4pt,arc=1mm,
+    left=2mm,right=2mm,top=1mm,bottom=1mm,fontupper=\small}
+% Where to look in the course material (remove the box when you hand in)
+\newtcolorbox{material}{colback=blue!4,colframe=blue!45,boxrule=0.4pt,arc=1mm,
+    left=2mm,right=2mm,top=1mm,bottom=1mm,fontupper=\small,
+    title={Study material},fonttitle=\small\bfseries,coltitle=blue!60!black,
+    colbacktitle=blue!10}
+\newcommand{\answer}{\par\textbf{Answer.}\par}
+
+%----------------project structure----------------
+\newcommand{\question}[1]{%
+    \subsection*{Question #1}%
+    \addcontentsline{toc}{subsection}{Question #1}%
+}
