@@ -60,7 +60,7 @@ The demands sum to $0$, so the problem is balanced. With $x_{ij}$ the number of 
 \end{align*}
 where $f_x(i)=\sum_{(j,i)\in E}x_{ji}-\sum_{(i,j)\in E}x_{ij}$ is the net inflow at node $i$.
 
-Since b and u are integer and the constraint matrix is totally unimodular, and integer optimal solution exists, so the flow can be read as whole containers.
+Since b and u are integer and the constraint matrix is totally unimodular, an integer optimal solution exists, so the flow can be read as whole containers.
 
 
 
@@ -83,4 +83,20 @@ Since b and u are integer and the constraint matrix is totally unimodular, and i
 \end{material}
 
 \answer
+The augmenting cycle method is used to solve the problem, starting with an initial feasible flow from a max flow problem. 
+Firstly we add a superroot and supersink to the EuroNet graph.
+Superroot is connected to the sources ($b_i<0$) of the graph and the supersink to the sinks ($b_i>0$). These new edges capacity is equal to their absolute value of their demand $b_i$.
+The first path chosen is based of the largest capacities. Which looks like this:
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Images/1_question_18_augment.png}
+    \caption{First iteration in augmenting pah}
+    \label{fig:placeholder}
+\end{figure}
+
+Updating the graph to its residual graph and iterating the same method gives the solution:
+r-A-B-C-F-s, 4
+r-D-E-B-F-C-s, 2
+r-D-E-E-s, 1 with a cost of 8+... %i actually don't know how to determine the final cost now.
+
 % Write your answer here.
