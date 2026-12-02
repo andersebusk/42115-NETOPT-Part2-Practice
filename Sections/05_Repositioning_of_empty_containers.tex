@@ -83,20 +83,46 @@ Since b and u are integer and the constraint matrix is totally unimodular, an in
 \end{material}
 
 \answer
-The augmenting cycle method is used to solve the problem, starting with an initial feasible flow from a max flow problem. 
-Firstly we add a superroot and supersink to the EuroNet graph.
-Superroot is connected to the sources ($b_i<0$) of the graph and the supersink to the sinks ($b_i>0$). These new edges capacity is equal to their absolute value of their demand $b_i$.
-The first path chosen is based of the largest capacities. Which looks like this:
-\begin{figure}
+The problem is solved with the \textbf{augmenting cycle method}, starting from an initial feasible flow found by a maximum flow problem.
+
+\textbf{Phase 1: initial feasible flow.} A super-root $r$ is connected to the sources and a super-sink $s$ to the sinks, with the size of the demand as capacity and cost 0: $r\to A$ (4), $r\to D$ (3), $C\to s$ (2), $E\to s$ (1), $F\to s$ (4). The augmenting path algorithm (costs ignored) gives
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{Images/1_question_18_augment.png}
-    \caption{First iteration in augmenting path, green numbers are demands $b_i$ for each node}
-    \label{fig:placeholder}
+    \caption{Max flow network with the first augmenting path. Green numbers are the demands $b_i$.}
+    \label{fig:q18-maxflow}
 \end{figure}
 
-Updating the graph to its residual graph and iterating the same method gives the solution:
-r-A-B-C-F-s, 4
-r-D-E-B-F-C-s, 2
-r-D-E-E-s, 1 with a cost of 8+... %i actually don't know how to determine the final cost now.
+\begin{center}
+\begin{tabular}{lll}
+path & $\theta$ & total flow \\ \hline
+$r$--$A$--$B$--$C$--$F$--$s$ & $\min\{4,4,5,6,4\}=4$ & 4 \\
+$r$--$D$--$E$--$B$--$F$--$C$--$s$\,$^*$ & $\min\{3,3,4,4,4,2\}=2$ & 6 \\
+$r$--$D$--$E$--$s$ & $\min\{1,1,1\}=1$ & 7
+\end{tabular}
+\end{center}
+{\small $^*$ $F\to C$ is the backward arc of $C\to F$, so it reduces $x_{CF}$ from 4 to 2.}
 
-% Write your answer here.
+
+The total flow equals the total supply of 7, so all demands are met. The initial flow is $x_{AB}=4$, $x_{BC}=4$, $x_{CF}=2$, $x_{DE}=3$, $x_{EB}=2$, $x_{BF}=2$ with cost
+\[
+z = 1\cdot4 + 1\cdot4 + 4\cdot2 + 8\cdot3 + 1\cdot2 + 2\cdot2 = 46 .
+\]
+
+\textbf{Phase 2: negative cycles in the residual graph.} In the residual graph, an edge with $x_{ij}<u_{ij}$ gives a forward arc with cost $c_{ij}$ and capacity $u_{ij}-x_{ij}$, and an edge with $x_{ij}>0$ gives a backward arc with cost $-c_{ij}$ and capacity $x_{ij}$.
+\begin{itemize}[nosep]
+    \item Iteration 1: $C=\{F,C,B\}$ (arcs $F\to C$ backward, $C\to B$ backward, $B\to F$), $w(C)=-4-1+2=-3$, $\theta=\min\{2,4,2\}=2$. New flow $x_{CF}=0$, $x_{BC}=2$, $x_{BF}=4$, and $z=46+2\cdot(-3)=40$.
+    \item Iteration 2: $C=\{E,D,A,F,B\}$ (arcs $E\to D$ backward, $D\to A$, $A\to F$, $F\to B$ backward, $B\to E$ backward), $w(C)=-8+3+5-2-1=-3$, $\theta=\min\{3,1,1,4,2\}=1$. New flow $x_{DE}=2$, $x_{DA}=1$, $x_{AF}=1$, $x_{BF}=3$, $x_{EB}=1$, and $z=40+1\cdot(-3)=37$.
+\end{itemize}
+The residual graph now contains no negative cycle, so the flow is optimal.
+
+\textbf{Optimal solution:}
+\begin{center}
+\begin{tabular}{l|ccccccc}
+edge & $AB$ & $AF$ & $BC$ & $BF$ & $DA$ & $DE$ & $EB$ \\ \hline
+flow $x_{ij}$ & 4 & 1 & 2 & 3 & 1 & 2 & 1 \\
+cost $c_{ij}x_{ij}$ & 4 & 5 & 2 & 6 & 3 & 16 & 1
+\end{tabular}
+\end{center}
+All other edges carry no flow. The minimum total cost is $z = 37$.
