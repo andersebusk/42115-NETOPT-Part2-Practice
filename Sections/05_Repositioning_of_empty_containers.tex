@@ -95,8 +95,42 @@ The first path chosen is based of the largest capacities. Which looks like this:
 \end{figure}
 
 Updating the graph to its residual graph and iterating the same method gives the solution:
-r-A-B-C-F-s, 4
-r-D-E-B-F-C-s, 2
-r-D-E-E-s, 1 with a cost of 8+... %i actually don't know how to determine the final cost now.
+r-A-B-C-F-s, $\theta$={4,4,5,6,4}=4
+r-D-E-B-F-C-s, $\theta$={3,3,4,2,4,2}=2
+r-D-E-s, $\theta$={1,1,1}=1 with a cost of 8+... %i actually don't know how to determine the final cost now.
+The total flow now sums to 7 which is the total supply so all demands are met and the flow is feasible.
+
+The table will include:
+AB, 4*1
+DE, 3*8
+BC, 4*1
+EB, 2*1
+BF, 2*2
+CF, 2*4
+
+Iteration 1: C = {F, C, B}, w(C) = −4 − 1 + 2 = −3, θ = min{2, 4, 2} = 2
+
+The table will include:
+AB, 4*1
+DE, 3*8
+BC, 2*1
+EB, 2*1
+BF, 4*2
+
+
+z= 8+2+2+24+4=40
+
+Iteration 1: C = {E, D, A, F, B, E}, w(C) = −8 − 3 + 5 - 2 -1 = −3, θ = min{3, 1, 1, 4, 2} = 1
+
+The table will include:
+AB, 4*1
+DE, 2*8
+BC, 2*1
+EB, 1*1
+BF, 3*2
+AF, 1*5
+DA: 1*3
+
+z = 4 + 16 + 2 + 1 + 6 + 5 + 3 = 37
 
 % Write your answer here.
