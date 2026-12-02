@@ -33,7 +33,7 @@ $$b_i=\frac{\sum_{i=1}^{6}h_i}{6}-h_i$$
 
 We want to distribute them using a minimum cost flow problem to ensure the lowest cost:
 
-$$min \space \sum_{i,j\in E}c_{ij}\cdot\ x_{ij}$$
+$$min \space \sum_{(i,j)\in E}c_{ij}\cdot\ x_{ij}$$
 $$s.t.\space f_x(i)=b_i \space i \in V$$
 $$0\leq x_{ij} \leq u_{ij} \space (i,j) \in E$$
 
