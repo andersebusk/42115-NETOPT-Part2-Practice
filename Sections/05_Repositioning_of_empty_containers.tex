@@ -112,8 +112,12 @@ z = 1\cdot4 + 1\cdot4 + 4\cdot2 + 8\cdot3 + 1\cdot2 + 2\cdot2 = 46 .
 
 \textbf{Phase 2: negative cycles in the residual graph.} In the residual graph, an edge with $x_{ij}<u_{ij}$ gives a forward arc with cost $c_{ij}$ and capacity $u_{ij}-x_{ij}$, and an edge with $x_{ij}>0$ gives a backward arc with cost $-c_{ij}$ and capacity $x_{ij}$.
 \begin{itemize}[nosep]
-    \item Iteration 1: $C=\{F,C,B\}$ (arcs $F\to C$ backward, $C\to B$ backward, $B\to F$), $w(C)=-4-1+2=-3$, $\theta=\min\{2,4,2\}=2$. New flow $x_{CF}=0$, $x_{BC}=2$, $x_{BF}=4$, and $z=46+2\cdot(-3)=40$.
-    \item Iteration 2: $C=\{E,D,A,F,B\}$ (arcs $E\to D$ backward, $D\to A$, $A\to F$, $F\to B$ backward, $B\to E$ backward), $w(C)=-8+3+5-2-1=-3$, $\theta=\min\{3,1,1,4,2\}=1$. New flow $x_{DE}=2$, $x_{DA}=1$, $x_{AF}=1$, $x_{BF}=3$, $x_{EB}=1$, and $z=40+1\cdot(-3)=37$.
+    \item Iteration 1: $C=\{F,C,B\}$ (arcs $F\to C$ backward, $C\to B$ backward, $B\to F$), $w(C)=-4-1+2=-3$, $\theta=\min\{2,4,2\}=2$.
+    \\
+    New flow $x_{CF}=0$, $x_{BC}=2$, $x_{BF}=4$, and $z=46+2\cdot(-3)=40$.
+    \item Iteration 2: $C=\{E,D,A,F,B\}$ (arcs $E\to D$ backward, $D\to A$, $A\to F$, $F\to B$ backward, $B\to E$ backward), $w(C)=-8+3+5-2-1=-3$, $\theta=\min\{3,1,1,4,2\}=1$. 
+    \\
+    New flow $x_{DE}=2$, $x_{DA}=1$, $x_{AF}=1$, $x_{BF}=3$, $x_{EB}=1$, and $z=40+1\cdot(-3)=37$.
 \end{itemize}
 The residual graph now contains no negative cycle, so the flow is optimal.
 
