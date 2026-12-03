@@ -1,0 +1,16 @@
+Model:  Models/q19.lp
+Status: OPTIMAL
+Objective: 67
+
+Variables (non-zero):
+  x1_AD        = 1
+  x1_DC        = 1
+  x2_AB        = 1
+  x2_BC        = 1
+  x2_EA        = 1
+  x3_BC        = 1
+  x3_CD        = 1
+  x3_DE        = 1
+  x3_EA        = 1
+
+(No duals for an integer model. Use --relax to see the LP duals.)

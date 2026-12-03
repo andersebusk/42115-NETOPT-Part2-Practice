@@ -84,7 +84,21 @@ The cost splits as $22+21+19=62$. Commodity 3 cannot use $D$--$A$ alone, since $
 \end{material}
 
 \answer
-% Write your answer here.
+The IP-problem is the model of Question 19 with the integrality constraint (7), $x^k_{ij}\in\{0,1\}$, in force: the CPLEX model is the file \texttt{Models/q19.lp} enclosed there, now solved with its \texttt{Binary} section. The CPLEX solution is
+
+{\footnotesize\verbatiminput{Models/q20_ip_solution.txt}}
+
+Every commodity now follows exactly one route:
+\begin{center}
+\begin{tabular}{clccl}
+$k$ & $s_k \to t_k$ & $d_k$ & route & cost $d_k\sum c_{ij}$ \\ \hline
+1 & $A\to C$ & 2 & $A$--$D$--$C$ & $2\cdot(7+9)=32$ \\
+2 & $E\to C$ & 1 & $E$--$A$--$B$--$C$ & $1\cdot(5+5+1)=11$ \\
+3 & $B\to A$ & 3 & $B$--$C$--$D$--$E$--$A$ & $3\cdot(1+1+1+5)=24$ \\ \hline
+ & & & total & $67$
+\end{tabular}
+\end{center}
+The optimal IP cost is $z_{IP}=67$. Commodity 3 cannot use $D$--$A$ ($u_{DA}=1<3$) and avoids the expensive edge $B$--$D$ (cost 6) through $B$--$C$--$D$. This leaves room for one container on $BC$ ($u_{BC}=4$) and none on $DE$ ($u_{DE}=3$), so commodity 2 fits on $E$--$A$--$B$--$C$, while commodity 1 with two containers must take $A$--$D$--$C$. The lower bounds hold: $BC$ carries $3+1=4\ge 1$ and $DC$ carries $2\ge 2$.
 
 
 % ---------------------------------------------------------------------------
@@ -102,7 +116,13 @@ The cost splits as $22+21+19=62$. Commodity 3 cannot use $D$--$A$ alone, since $
 \end{material}
 
 \answer
-% Write your answer here.
+The LP-relaxation gives $z_{LP}=62$ (Question 19) and the IP gives $z_{IP}=67$ (Question 20). The gap is
+\[
+\frac{z_{IP}-z_{LP}}{z_{IP}} = \frac{67-62}{67} \approx 7.5\,\% ,
+\]
+so the LP-relaxation is a \emph{usable} lower bound (between 5 and 20\,\%), but not a good one.
+
+The gap comes from splitting. In the LP solution commodity 1 sends half of its containers on each of $A$--$B$--$C$ and $A$--$D$--$C$, and commodity 3 sends a third of its containers over the cheap edge $D$--$A$, which has room for only one container. The IP forbids this: every commodity takes one route, so commodity 3 must use the longer route through $E$, and the remaining capacity on $BC$ pushes commodity 1 onto the more expensive route $A$--$D$--$C$. Since every IP solution is also feasible for the LP, $z_{LP}\le z_{IP}$ always holds; the relative gap is large here because the instance is small and the capacities are tight compared with the demands, so a single unsplittable commodity changes the cost a lot.
 
 
 % ---------------------------------------------------------------------------
