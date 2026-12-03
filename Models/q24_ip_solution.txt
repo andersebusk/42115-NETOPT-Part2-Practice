@@ -1,0 +1,10 @@
+Model:  Models/q23.lp
+Status: OPTIMAL
+Objective: 67
+
+Variables (non-zero):
+  x4           = 1
+  x5           = 1
+  x9           = 1
+
+(No duals for an integer model. Use --relax to see the LP duals.)

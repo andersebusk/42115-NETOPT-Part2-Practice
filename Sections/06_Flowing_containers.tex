@@ -202,7 +202,21 @@ Solve the path formulation of \textsc{BalticLine} to IP-optimality with CPLEX an
 \end{material}
 
 \answer
-% Write your answer here.
+The model is the file \texttt{Models/q23.lp} enclosed in Question 23, solved with its \texttt{Binary} section, so constraint (12) $x_r\in\{0,1\}$ is in force. The CPLEX solution is
+
+{\footnotesize\verbatiminput{Models/q24_ip_solution.txt}}
+
+The optimal solution value is $z_{IP}=67$ with $x_4=x_5=x_9=1$:
+\begin{center}
+\begin{tabular}{cclc}
+$k$ & route $r$ & route & cost \\ \hline
+1 & 4 & $A$--$D$--$C$ & 32 \\
+2 & 5 & $E$--$A$--$B$--$C$ & 11 \\
+3 & 9 & $B$--$C$--$D$--$E$--$A$ & 24 \\ \hline
+ & & total & 67
+\end{tabular}
+\end{center}
+These are the same routes and the same cost as the edge formulation in Question 20. Both models describe the same set of integer solutions, so their IP optima must coincide.
 
 
 % ---------------------------------------------------------------------------
@@ -220,7 +234,15 @@ Solve the path formulation of \textsc{BalticLine} to LP-optimality with CPLEX an
 \end{material}
 
 \answer
-% Write your answer here.
+The LP-relaxation omits constraint (12), so the only bounds are $x_r\ge 0$; the bound $x_r\le 1$ already follows from (11). The model is the path formulation of Question 23 without the \texttt{Binary} section:
+
+{\footnotesize\verbatiminput{Models/q25.lp}}
+
+The CPLEX solution is
+
+{\footnotesize\verbatiminput{Models/q25_lp_solution.txt}}
+
+The lower bound is $z_{LP}=67$. It equals the IP optimum of Question 24, so the gap is $0\,\%$ and the LP-relaxation of the path formulation gives an excellent bound, while the edge formulation only gave $z_{LP}=62$ (gap $7.5\,\%$, Question 21). The path formulation is stronger because each route only uses edges with $u_{ij}\ge d_k$. In the edge formulation commodity 3 could send one third of its containers over $DA$ ($u_{DA}=1$), which is what made $z_{LP}=62$ possible. In the path formulation $DA$ is in no route of commodity 3, so that fractional solution no longer exists. The LP may still mix routes of a commodity, but here no mixed solution is cheaper than 67.
 
 
 % ---------------------------------------------------------------------------
