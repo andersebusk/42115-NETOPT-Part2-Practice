@@ -309,7 +309,23 @@ Routes 4, 5 and 10 are the routes $ADC$, $EABC$ and $BDEA$ of the restricted mas
 \end{material}
 
 \answer
-% Write your answer here.
+\textbf{Shortest path.} By Question 26 the reduced cost of route $r$ for commodity $k$ is
+\[
+\bar c_r = d_k\sum_{(i,j)\in r}\bigl(c_{ij}-y_{ij}-y'_{ij}\bigr) - \bar y_k .
+\]
+For a given commodity, $d_k>0$ and $\bar y_k$ are the same for every route, so the route with the most negative reduced cost is the route that minimises $\sum_{(i,j)\in r}(c_{ij}-y_{ij}-y'_{ij})$. This is a shortest path from $s_k$ to $t_k$ in the graph $G_k$ that contains only the edges with $u_{ij}\ge d_k$ (as in Question 22), where edge $(i,j)$ has the cost
+\[
+w_{ij} = c_{ij}-y_{ij}-y'_{ij}.
+\]
+If $z_k$ is the length of the shortest path, the reduced cost of the best route is $\bar c = d_k z_k-\bar y_k$. A negative value means that the route should be added to the restricted master problem.
+
+\textbf{Can the edge costs become negative?} The capacity constraints (9) are $\le$-constraints in a minimisation problem, so $y_{ij}\le 0$ and $-y_{ij}\ge 0$ can only increase $w_{ij}$. The lower-bound constraints (10) are $\ge$-constraints, so $y'_{ij}\ge 0$, and $w_{ij}$ becomes negative when $y'_{ij}>c_{ij}-y_{ij}$. Only edges with a lower bound can therefore get a negative cost. With the duals of (13) this happens on both of them:
+\[
+w_{BC}=1-11=-10, \qquad w_{DC}=9-16=-7,
+\]
+while all other edges keep $w_{ij}=c_{ij}\ge 0$.
+
+\textbf{Algorithm.} Dijkstra's algorithm requires $w_{ij}\ge 0$, so it cannot be used. Bellman-Ford handles negative costs, but only if the graph has no negative cycle. Here the cycle $C\to D\to C$ has the cost $w_{CD}+w_{DC}=1-7=-6<0$, and it lies in $G_k$ for every commodity ($u_{CD}=6$, $u_{DC}=5\ge d_k$). Each extra round on the cycle makes a walk 6 cheaper, so the shortest walk is unbounded and Bellman-Ford can only detect the cycle. A route must be simple, since a ship visits each port of the route once (Question 22), so the problem to solve is an \emph{elementary} shortest path problem: the shortest path that visits every node at most once. It is NP-hard in general, but on this small graph it is solved with a label algorithm that stores the visited nodes in each label and discards extensions to a visited node, for example the provided \texttt{elementary-shortest-path.jl}. Without lower bounds all costs would be non-negative, and Dijkstra's algorithm could be used.
 
 
 % ---------------------------------------------------------------------------
