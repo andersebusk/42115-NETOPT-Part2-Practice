@@ -31,6 +31,40 @@ Models can be written in CPLEX LP format in the folder \texttt{Models/} and solv
 \end{material}
 
 \answer
+
+1. Edge, c\_ij, u\_ij, l\_ij:
+EA, 5,5,0
+AD, 7,6,0
+DA, 1,1,0
+AB, 5,3,0
+BC, 1,4,1
+BD, 6,3,0
+DB, 9,4,0
+DC, 9,5,2
+DE, 1,3,0
+CD, 1,6,0
+
+10 edges in total 
+
+2. 
+Variables:
+10*3=30
+
+Balance constraints (2)-(4):
+|V| * # of commodities
+5*3=15
+
+"X" constraints (5)-(6):
+# of edges * # of constraints:
+10*2=20
+
+Total constraints:
+15+20=35
+
+3.
+Node A: Source, DA \& EA, AB \& AD, constraint (3)
+Node C: Target, BC \& DC, CD, constraint (4)
+Node D: other, CD \& BD \& AD, DA \& DE \& DB, constraint (2)
 % Write your answer here.
 
 
