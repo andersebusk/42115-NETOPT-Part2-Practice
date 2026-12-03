@@ -1,0 +1,17 @@
+Model:  Models/q19.lp  (LP-relaxation)
+Status: OPTIMAL
+Objective: 62
+
+Variables (non-zero):
+  x1_AB        = 0.5
+  x1_AD        = 0.5
+  x1_BC        = 0.5
+  x1_DC        = 0.5
+  x2_AD        = 1
+  x2_DC        = 1
+  x2_EA        = 1
+  x3_BC        = 1
+  x3_CD        = 1
+  x3_DA        = 0.333333
+  x3_DE        = 0.666667
+  x3_EA        = 0.666667

@@ -31,7 +31,42 @@ Models can be written in CPLEX LP format in the folder \texttt{Models/} and solv
 \end{material}
 
 \answer
-% Write your answer here.
+The network is $G=(V,E)$ with $V=\{A,B,C,D,E\}$ and the ten edges below (cost $c_{ij}$, capacity $u_{ij}$, lower bound $\ell_{ij}$). The commodities are $K=\{1,2,3\}$ with $(s_1,t_1,d_1)=(A,C,2)$, $(s_2,t_2,d_2)=(E,C,1)$ and $(s_3,t_3,d_3)=(B,A,3)$.
+
+\begin{center}
+\begin{tabular}{l|cccccccccc}
+edge & $AB$ & $AD$ & $BC$ & $BD$ & $CD$ & $DA$ & $DB$ & $DC$ & $DE$ & $EA$ \\ \hline
+$c_{ij}$ & 5 & 7 & 1 & 6 & 1 & 1 & 9 & 9 & 1 & 5 \\
+$u_{ij}$ & 3 & 6 & 4 & 3 & 6 & 1 & 4 & 5 & 3 & 5 \\
+$\ell_{ij}$ & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 2 & 0 & 0
+\end{tabular}
+\end{center}
+
+The variable $x^k_{ij}$ is 1 if commodity $k$ uses edge $(i,j)$, which gives $3\cdot 10=30$ variables. The edge formulation contains
+\begin{itemize}[nosep]
+    \item the objective $\min \sum_{k\in K}\sum_{(i,j)\in E} c_{ij}d_k x^k_{ij}$, so $x^k_{ij}$ has the coefficient $c_{ij}d_k$ (for example $5\cdot 3=15$ for $x^3_{EA}$);
+    \item one flow balance constraint (2)--(4) per commodity and node, $15$ in total: inflow minus outflow equals $-1$ at $s_k$, $1$ at $t_k$ and $0$ at every other node. For commodity 1 at $A$: $x^1_{DA}+x^1_{EA}-x^1_{AB}-x^1_{AD}=-1$;
+    \item one capacity constraint (5) per edge, $10$ in total, for example $2x^1_{DA}+x^2_{DA}+3x^3_{DA}\le 1$;
+    \item the lower bounds (6) $2x^1_{BC}+x^2_{BC}+3x^3_{BC}\ge 1$ and $2x^1_{DC}+x^2_{DC}+3x^3_{DC}\ge 2$; on the other edges $\ell_{ij}=0$ and (6) holds for every $x\ge 0$.
+\end{itemize}
+In the LP-problem the integrality constraint (7) is replaced by $0\le x^k_{ij}\le 1$. The CPLEX model is
+
+{\footnotesize\verbatiminput{Models/q19.lp}}
+
+and it is solved as an LP-problem (the \texttt{Binary} section relaxed to $0\le x\le 1$). The CPLEX solution is
+
+{\footnotesize\verbatiminput{Models/q19_lp_solution.txt}}
+
+\textbf{Selected routes.} The optimal LP cost is $z=62$. The solution is fractional, so commodities 1 and 3 are split over two routes:
+\begin{center}
+\begin{tabular}{clcl}
+$k$ & $s_k \to t_k$ & $d_k$ & route (share of the containers) \\ \hline
+1 & $A\to C$ & 2 & $\tfrac12$ on $A$--$B$--$C$, $\tfrac12$ on $A$--$D$--$C$ \\
+2 & $E\to C$ & 1 & $E$--$A$--$D$--$C$ \\
+3 & $B\to A$ & 3 & $B$--$C$--$D$, then $\tfrac13$ on $D$--$A$ and $\tfrac23$ on $D$--$E$--$A$
+\end{tabular}
+\end{center}
+The cost splits as $22+21+19=62$. Commodity 3 cannot use $D$--$A$ alone, since $u_{DA}=1$ leaves room for only one third of its three containers. A split route violates the unsplittable requirement (7), so this solution is not feasible for the original problem; $z=62$ is a lower bound on its optimal cost.
 
 
 % ---------------------------------------------------------------------------
