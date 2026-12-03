@@ -265,7 +265,30 @@ The dual variables of the restricted master problem (13) are $y_{ij}=0$ for all 
 \end{material}
 
 \answer
-% Write your answer here.
+Route $r\in R_k$ is the column of $x_r$: cost $\hat c_r$ in the objective, $d_k a^k_{r,ij}$ in rows (9) and (10) of every edge it uses, and 1 in row (11) of commodity $k$. Its reduced cost is the cost minus the column times the duals,
+\[
+\bar c_r = \hat c_r - d_k\sum_{(i,j)\in E} a^k_{r,ij}\,\bigl(y_{ij}+y'_{ij}\bigr) - \bar y_k
+        = d_k\sum_{(i,j)\in r}\bigl(c_{ij}-y_{ij}-y'_{ij}\bigr) - \bar y_k ,
+\]
+where the second form uses $\hat c_r = d_k\sum_{(i,j)\in r}c_{ij}$. With $y_{ij}=0$ for all edges, only $y'_{BC}=11$ and $y'_{DC}=16$ change the edge costs: $c_{BC}-y'_{BC}=1-11=-10$ and $c_{DC}-y'_{DC}=9-16=-7$, while every other edge keeps $c_{ij}$. For example, route 1 ($A$--$B$--$C$) gets $\bar c_1 = 2\,(5-10)-0=-10$. For all routes of Question 22:
+
+\begin{center}
+\begin{tabular}{cclcccc}
+$r$ & $k$ & route & $d_k$ & $\sum_{(i,j)\in r}(c_{ij}-y_{ij}-y'_{ij})$ & $\bar y_k$ & $\bar c_r$ \\ \hline
+1 & 1 & $A$--$B$--$C$ & 2 & $5-10=-5$ & 0 & $-10$ \\
+2 & 1 & $A$--$B$--$D$--$C$ & 2 & $5+6-7=4$ & 0 & 8 \\
+3 & 1 & $A$--$D$--$B$--$C$ & 2 & $7+9-10=6$ & 0 & 12 \\
+4 & 1 & $A$--$D$--$C$ & 2 & $7-7=0$ & 0 & 0 \\ \hline
+5 & 2 & $E$--$A$--$B$--$C$ & 1 & $5+5-10=0$ & 0 & 0 \\
+6 & 2 & $E$--$A$--$B$--$D$--$C$ & 1 & $5+5+6-7=9$ & 0 & 9 \\
+7 & 2 & $E$--$A$--$D$--$B$--$C$ & 1 & $5+7+9-10=11$ & 0 & 11 \\
+8 & 2 & $E$--$A$--$D$--$C$ & 1 & $5+7-7=5$ & 0 & 5 \\ \hline
+9 & 3 & $B$--$C$--$D$--$E$--$A$ & 3 & $-10+1+1+5=-3$ & 36 & $\mathbf{-45}$ \\
+10 & 3 & $B$--$D$--$E$--$A$ & 3 & $6+1+5=12$ & 36 & 0
+\end{tabular}
+\end{center}
+
+Routes 4, 5 and 10 are the routes $ADC$, $EABC$ and $BDEA$ of the restricted master problem (13). They are basic, so their reduced cost is 0, which confirms the duals. Two routes outside (13) have a negative reduced cost, routes 1 and 9. The most negative is route 9, $B$--$C$--$D$--$E$--$A$ for commodity 3, with $\bar c_9=-45$; adding it to (13) can lower $z=79$.
 
 
 % ---------------------------------------------------------------------------
