@@ -140,7 +140,24 @@ The gap comes from splitting. In the LP solution commodity 1 sends half of its c
 \end{material}
 
 \answer
-% Write your answer here.
+A commodity is unsplittable, so all $d_k$ containers travel together on every edge of its route: a route for commodity $k$ may only use edges with $u_{ij}\ge d_k$. Edge $DA$ ($u_{DA}=1$) is therefore removed for commodity 1 ($d_1=2$) and commodity 3 ($d_3=3$); for commodity 2 ($d_2=1$) every edge can be used. The cost of sending the $d_k$ containers along route $r$ is $d_k\sum_{(i,j)\in r}c_{ij}$. Listing all simple routes from $s_k$ to $t_k$ in the remaining graphs gives
+
+\begin{center}
+\begin{tabular}{cccccc}
+route $r$ & commodity $k$ & route & $d_k$ & $\sum c_{ij}$ & cost \\ \hline
+1 & 1 & $A$--$B$--$C$ & 2 & 6 & 12 \\
+2 & 1 & $A$--$B$--$D$--$C$ & 2 & 20 & 40 \\
+3 & 1 & $A$--$D$--$B$--$C$ & 2 & 17 & 34 \\
+4 & 1 & $A$--$D$--$C$ & 2 & 16 & 32 \\ \hline
+5 & 2 & $E$--$A$--$B$--$C$ & 1 & 11 & 11 \\
+6 & 2 & $E$--$A$--$B$--$D$--$C$ & 1 & 25 & 25 \\
+7 & 2 & $E$--$A$--$D$--$B$--$C$ & 1 & 22 & 22 \\
+8 & 2 & $E$--$A$--$D$--$C$ & 1 & 21 & 21 \\ \hline
+9 & 3 & $B$--$C$--$D$--$E$--$A$ & 3 & 8 & 24 \\
+10 & 3 & $B$--$D$--$E$--$A$ & 3 & 12 & 36
+\end{tabular}
+\end{center}
+which are the 10 distinct routes. The route numbers $r$ are used as variable indices in the path formulation.
 
 
 % ---------------------------------------------------------------------------
