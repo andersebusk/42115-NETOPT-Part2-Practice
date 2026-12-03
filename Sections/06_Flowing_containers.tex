@@ -12,7 +12,7 @@ $k$ & $s_k$ & $t_k$ & $d_k$ \\ \hline
 \end{center}
 
 Models can be written in CPLEX LP format in the folder \texttt{Models/} and solved with
-\texttt{julia +release Models/solve\_lp.jl Models/<file>.lp} (add \texttt{--relax} for the LP-relaxation of an IP). The script prints the objective, the variables and the dual values.
+\texttt{julia Models/solve\_lp.jl Models/<file>.lp} (add \texttt{--relax} for the LP-relaxation of an IP). The script prints the objective, the variables and the dual values.
 
 % ---------------------------------------------------------------------------
 \question{19}

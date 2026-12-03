@@ -1,8 +1,8 @@
 # Solve an LP or IP written in CPLEX LP format and print the solution.
 #
 # Usage (from the repository folder):
-#   julia +release Models/solve_lp.jl Models/model.lp           solve as written (Binary/General respected)
-#   julia +release Models/solve_lp.jl Models/model.lp --relax   solve the LP-relaxation
+#   julia Models/solve_lp.jl Models/model.lp           solve as written (Binary/General respected)
+#   julia Models/solve_lp.jl Models/model.lp --relax   solve the LP-relaxation
 #
 # For an LP the script also prints the dual value of every named constraint and
 # the reduced cost of every variable. Sign convention (minimisation):
@@ -12,12 +12,21 @@
 
 using JuMP, HiGHS, Printf
 
-if isempty(ARGS)
-    println("Usage: julia +release solve_lp.jl <model.lp> [--relax]")
+# Press the play button in VS Code: with no arguments the script solves the file
+# `model.lp` in this folder. Edit these two lines to change that.
+const DEFAULT_MODEL = "model.lp"      # file name, relative to this script's folder
+const DEFAULT_RELAX = false           # true = solve the LP-relaxation
+
+path = isempty(ARGS) ? joinpath(@__DIR__, DEFAULT_MODEL) : ARGS[1]
+if !isfile(path) && isfile(joinpath(@__DIR__, path))
+    path = joinpath(@__DIR__, path)
+end
+relax = DEFAULT_RELAX || "--relax" in ARGS
+if !isfile(path)
+    println("Model file not found: ", path)
+    println("Put your model in ", @__DIR__, " as ", DEFAULT_MODEL, ", or run: julia solve_lp.jl <model.lp> [--relax]")
     exit(1)
 end
-path = ARGS[1]
-relax = "--relax" in ARGS
 
 model = read_from_file(path)
 set_optimizer(model, HiGHS.Optimizer)
