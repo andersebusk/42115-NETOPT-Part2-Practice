@@ -531,7 +531,11 @@ No route has a negative reduced cost, so column generation stops. The LP-relaxat
 \end{material}
 
 \answer
-% Write your answer here.
+Column generation started from the three heuristic routes of (13) and added two routes: $B$--$C$--$D$--$E$--$A$ (Questions 28--29) and $A$--$B$--$C$ (Question 30, iteration 1). The final restricted master problem therefore contains 5 of the 10 routes from Question 22. The LP optimum $z=67$ was found and proven without writing up the other five routes. This required three pricing rounds, one with the duals of (13), one after Question 29 and one after iteration 1, each with one shortest path problem per commodity.
+
+Only one of the added routes is used in the optimal solution. The optimum $z=67$ was already reached in Question 29. $A$--$B$--$C$ entered at value 0 in a degenerate step: it did not change $z$, but it changed the duals so that the last pricing round could prove optimality.
+
+On \textsc{BalticLine} the saving is small: the 10 routes can be listed by hand, and the full path formulation solves directly (Question 25). The method pays off on large networks. There the number of simple routes grows exponentially with the size of the network, while an optimal basic solution has at most as many positive variables as the master problem has rows (here $9+2+3=14$). Column generation therefore only needs a small subset of the routes, and the pricing problem searches all the others implicitly as a shortest path, without listing them.
 
 
 % ---------------------------------------------------------------------------
@@ -552,4 +556,29 @@ No route has a negative reduced cost, so column generation stops. The LP-relaxat
 \end{material}
 
 \answer
-% Write your answer here.
+Let $z^{E}_{LP}$ and $z^{P}_{LP}$ be the optimal values of the LP-relaxations of the edge formulation, (1)--(6) with $0\le x^k_{ij}\le 1$, and of the path formulation, (8)--(11) with $x^k_r\ge 0$. Both are relaxations of the same unsplittable problem, so both are lower bounds on $z_{IP}$. Tighter means larger. The claim follows from two parts: $z^{E}_{LP}\le z^{P}_{LP}$ for every instance, and $z^{E}_{LP}< z^{P}_{LP}$ for at least one instance.
+
+\textbf{Part 1: every path solution gives an edge solution with the same cost.} Let $\bar x$ be feasible for the LP-relaxed path formulation, and define for every $k\in K$ and $(i,j)\in E$
+\[
+x^k_{ij} = \sum_{r\in R_k} a^k_{r,ij}\,\bar x^k_r ,
+\]
+the fraction of commodity $k$ that uses edge $(i,j)$. This $x$ satisfies every constraint of the LP-relaxed edge formulation:
+\begin{itemize}
+    \item \emph{Flow balance (2)--(4).} Every route $r\in R_k$ is a simple path from $s_k$ to $t_k$. Its incidence vector $a^k_r$ therefore satisfies
+    \[
+    \sum_{i\in V} a^k_{r,ij}-\sum_{i\in V} a^k_{r,ji} = \begin{cases}-1 & j=s_k\\ \phantom{-}1 & j=t_k\\ \phantom{-}0 & \text{otherwise,}\end{cases}
+    \]
+    because the path leaves $s_k$ once, enters $t_k$ once, and enters and leaves every other node on it once. Multiplying by $\bar x^k_r$ and summing over $r\in R_k$ gives the same right-hand sides multiplied by $\sum_{r\in R_k}\bar x^k_r$, which is 1 by (11). Hence $x$ satisfies (2)--(4).
+    \item \emph{Capacity (5) and lower bound (6).} $\sum_{k}d_k x^k_{ij} = \sum_k\sum_{r\in R_k} d_k a^k_{r,ij}\bar x^k_r$, which is exactly the left-hand side of (9) and (10). So (5) and (6) follow from (9) and (10).
+    \item \emph{Bounds.} $x^k_{ij}\ge 0$ since $a^k_{r,ij}\ge 0$ and $\bar x^k_r\ge 0$. Since $a^k_{r,ij}\le 1$, also $x^k_{ij}\le\sum_{r\in R_k}\bar x^k_r = 1$.
+    \item \emph{Objective.} $\sum_k\sum_{(i,j)} c_{ij}d_k x^k_{ij} = \sum_k\sum_{r\in R_k}\bigl(d_k\sum_{(i,j)}c_{ij}a^k_{r,ij}\bigr)\bar x^k_r = \sum_k\sum_{r\in R_k}\hat c^k_r\bar x^k_r$, so (1) and (8) have the same value.
+\end{itemize}
+Applying this to an optimal solution of the path LP gives a feasible solution of the edge LP with cost $z^{P}_{LP}$. Since the edge LP minimises over all its feasible solutions, $z^{E}_{LP}\le z^{P}_{LP}$, and
+\[
+z^{E}_{LP}\le z^{P}_{LP}\le z_{IP}.
+\]
+The path formulation never gives a weaker bound.
+
+\textbf{Part 2: an instance where the inequality is strict.} \textsc{BalticLine} is such an instance: $z^{E}_{LP}=62$ (Question 19), while $z^{P}_{LP}=67$ (Question 25). The edge LP solution sends $x^3_{DA}=\tfrac13$ of commodity 3 over $DA$. This is allowed by (5), because $3\cdot\tfrac13=1\le u_{DA}$. It cannot be written as a combination of routes, since $u_{DA}=1<d_3=3$ excludes $DA$ from every route in $R_3$. The mapping of Part 1 is therefore not onto: the edge LP has solutions with no path LP counterpart, and here they are cheaper.
+
+The difference comes from the definition of $R_k$. The path formulation builds $u_{ij}\ge d_k$ into every route, which the edge LP only enforces in total through (5), and a fraction of a commodity can satisfy that. Hence the LP-relaxation of the path formulation gives in general tighter bounds than the LP-relaxation of the edge formulation. \hfill$\square$
