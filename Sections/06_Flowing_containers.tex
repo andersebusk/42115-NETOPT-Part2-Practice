@@ -449,7 +449,25 @@ The current routes of (13) all have reduced cost 0, as basic variables must. For
 \end{material}
 
 \answer
-% Write your answer here.
+Route 9, $B$--$C$--$D$--$E$--$A$ for commodity 3 (Question 28), is added to (13) as the variable $x_9$. The routes are numbered as in Question 22: $x_4$ ($A$--$D$--$C$), $x_5$ ($E$--$A$--$B$--$C$) and $x_{10}$ ($B$--$D$--$E$--$A$) are the three routes of (13). The new column has
+\begin{itemize}[nosep]
+    \item the cost $\hat c_9 = 3\cdot(1+1+1+5)=24$ in the objective;
+    \item the coefficient $d_3=3$ in the capacity rows (9) of $BC$, $CD$, $DE$ and $EA$, and in the lower-bound row (10) of $BC$;
+    \item the coefficient 1 in row (11) of commodity 3, which becomes $x_9+x_{10}=1$.
+\end{itemize}
+Rows without a variable ($DA$, $DB$) are left out. Following the tip on p.~15, the upper bounds $x_r\le 1$ are not written, since they would hide the dual values and already follow from (11). The model is
+
+{\footnotesize\verbatiminput{Models/q29.lp}}
+
+and the CPLEX solution is
+
+{\footnotesize\verbatiminput{Models/q29_lp_solution.txt}}
+
+The objective drops from $z=79$ to $z=67$: commodity 3 switches from $B$--$D$--$E$--$A$ (36) to the new route $B$--$C$--$D$--$E$--$A$ (24), with $x_4=x_5=x_9=1$. The dual variables are
+\[
+\bar y_1 = 32,\qquad \bar y_2 = 11,\qquad \bar y_3 = 24,\qquad y_{ij}=0 \text{ and } y'_{ij}=0 \text{ for all } (i,j)\in E .
+\]
+No capacity or lower-bound constraint has a price, so each $\bar y_k$ equals the cost of the route commodity $k$ uses. The LP is degenerate, since every $x_r$ is fixed by its row (11). The dual values are therefore not unique, and the solver returns one of several optimal dual solutions.
 
 
 % ---------------------------------------------------------------------------
