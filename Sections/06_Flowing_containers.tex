@@ -486,7 +486,34 @@ No capacity or lower-bound constraint has a price, so each $\bar y_k$ equals the
 \end{material}
 
 \answer
-% Write your answer here.
+Column generation starts from the restricted master problem of Question 29, which contains the routes $x_4$, $x_5$, $x_{10}$ and $x_9$ and has $z=67$. Each iteration solves the pricing problem of every commodity with the latest duals and adds the route with the most negative reduced cost. The routes are numbered as in Question 22.
+
+\textbf{Iteration 1.} The duals of Question 29 are $\bar y_1=32$, $\bar y_2=11$, $\bar y_3=24$ and $y_{ij}=y'_{ij}=0$ for all edges.
+\begin{itemize}[nosep]
+    \item \emph{Graph modifications:} $DA$ is removed for commodities 1 and 3 ($u_{DA}<d_k$). All edge duals are 0, so every edge keeps its cost, $w_{ij}=c_{ij}\ge 0$, and Dijkstra's algorithm can be used.
+    \item \emph{Shortest paths:} commodity 1: $A$--$B$--$C$ with cost 6, $\bar c=2\cdot 6-32=-20$. Commodity 2: $E$--$A$--$B$--$C$ with cost 11, $\bar c=11-11=0$. Commodity 3: $B$--$C$--$D$--$E$--$A$ with cost 8, $\bar c=3\cdot 8-24=0$.
+    \item \emph{Added route:} $A$--$B$--$C$ for commodity 1 (route 1, $x_1$, cost 12). Commodity 1 now has two routes, and $A$--$B$--$C$ adds $2x_1$ to the rows of $AB$ and $BC$ and to the lower bound of $BC$.
+\end{itemize}
+The restricted master problem is
+
+{\footnotesize\verbatiminput{Models/q30_1.lp}}
+
+with the solution
+
+{\footnotesize\verbatiminput{Models/q30_1_solution.txt}}
+
+The objective stays $z=67$ with the primal solution $x_4=x_5=x_9=1$ and $x_1=x_{10}=0$. The new route enters at value 0, so the step is degenerate, but the duals change to
+\[
+\bar y_1=12,\qquad \bar y_2=11,\qquad \bar y_3=24,\qquad y'_{DC}=10,
+\]
+with all other $y_{ij}$ and $y'_{ij}$ equal to 0.
+
+\textbf{Iteration 2.}
+\begin{itemize}[nosep]
+    \item \emph{Graph modifications:} $DA$ is removed for commodities 1 and 3. Edge $DC$ gets the cost $w_{DC}=9-10=-1$, and all other edges keep $w_{ij}=c_{ij}$. $DC$ is the only negative edge, and since $CD$ is the only edge leaving $C$, the only cycle through it is $D\to C\to D$ with cost $-1+1=0$. There is no negative cycle, so Bellman-Ford can be used.
+    \item \emph{Shortest paths:} commodity 1: $A$--$B$--$C$ with cost 6 (tied with $A$--$D$--$C$, $7-1=6$), $\bar c=2\cdot 6-12=0$. Commodity 2: $E$--$A$--$B$--$C$ with cost 11 (tied with $E$--$A$--$D$--$C$, $5+7-1=11$), $\bar c=11-11=0$. Commodity 3: $B$--$C$--$D$--$E$--$A$ with cost 8, $\bar c=3\cdot 8-24=0$.
+\end{itemize}
+No route has a negative reduced cost, so column generation stops. The LP-relaxation of the path formulation is solved to optimality with $z=67$ and the routes $A$--$D$--$C$, $E$--$A$--$B$--$C$ and $B$--$C$--$D$--$E$--$A$. This is the same objective as Question 25, and the final duals are exactly the duals found there for the full path formulation. The solution is integral, so it is also the IP optimum of Question 24.
 
 
 % ---------------------------------------------------------------------------

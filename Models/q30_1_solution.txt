@@ -1,0 +1,30 @@
+Model:  Models/q30_1.lp
+Status: OPTIMAL
+Objective: 67
+
+Variables (non-zero):
+  x4           = 1
+  x5           = 1
+  x9           = 1
+
+Constraints (dual values):
+  y1           dual = 12
+  y2           dual = 11
+  y3           dual = 24
+  yl_BC        dual = 0
+  yl_DC        dual = 10
+  y_AB         dual = 0
+  y_AD         dual = 0
+  y_BC         dual = 0
+  y_BD         dual = 0
+  y_CD         dual = 0
+  y_DC         dual = 0
+  y_DE         dual = 0
+  y_EA         dual = 0
+
+Reduced costs:
+  x1           = 0
+  x10          = 12
+  x4           = 0
+  x5           = 0
+  x9           = 0
