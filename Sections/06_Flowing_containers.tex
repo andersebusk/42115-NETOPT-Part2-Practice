@@ -344,7 +344,94 @@ while all other edges keep $w_{ij}=c_{ij}\ge 0$.
 \end{material}
 
 \answer
-% Write your answer here.
+The shortest path problems use the duals of the restricted master problem (13). As shown in Question 27, every edge gets the cost $w_{ij}=c_{ij}-y_{ij}-y'_{ij}$. Since $y_{ij}=0$ for all edges, only the two edges with a lower bound change: $w_{BC}=1-11=-10$ and $w_{DC}=9-16=-7$, while all other edges keep $w_{ij}=c_{ij}$. The network $G_k$ of commodity $k$ contains the edges with $u_{ij}\ge d_k$, so $DA$ ($u_{DA}=1$) is removed for commodities 1 and 3. The figures show $G_k$ with the edge costs $w_{ij}$, the start node $s_k$ (green), the end node $t_k$ (blue) and the shortest path (red).
+
+\tikzset{pn/.style={circle,draw,minimum size=6mm,inner sep=0pt},
+         pe/.style={-{Stealth[length=2mm]},thin},
+         hl/.style={-{Stealth[length=2.5mm]},line width=1.5pt,red!75!black}}
+\newcommand{\pedge}[5][pe]{\draw[#1] (#2) to[bend left=#4] node[auto,font=\scriptsize,inner sep=1pt] {#5} (#3);}
+\begin{center}
+\begin{minipage}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+\node[pn,fill=green!20,label={[font=\scriptsize]above:start}] (A) at (1,2) {$A$};
+\node[pn] (B) at (3,2) {$B$};
+\node[pn] (E) at (0,0) {$E$};
+\node[pn] (D) at (2,0) {$D$};
+\node[pn,fill=blue!15,label={[font=\scriptsize]below:end}] (C) at (4,0) {$C$};
+\pedge{A}{B}{15}{5}
+\pedge{E}{A}{20}{5}
+\pedge{A}{D}{12}{7}
+\pedge{B}{D}{12}{6}
+\pedge{D}{B}{12}{9}
+\pedge{B}{C}{15}{$-10$}
+\pedge{C}{D}{12}{1}
+\pedge{D}{C}{12}{$-7$}
+\pedge{D}{E}{15}{1}
+\pedge[hl]{A}{B}{15}{}
+\pedge[hl]{B}{C}{15}{}
+\end{tikzpicture}
+\\[1mm]{\small $k=1$: $A$--$B$--$C$, $z_1=-5$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+\node[pn] (A) at (1,2) {$A$};
+\node[pn] (B) at (3,2) {$B$};
+\node[pn,fill=green!20,label={[font=\scriptsize]below:start}] (E) at (0,0) {$E$};
+\node[pn] (D) at (2,0) {$D$};
+\node[pn,fill=blue!15,label={[font=\scriptsize]below:end}] (C) at (4,0) {$C$};
+\pedge{A}{B}{15}{5}
+\pedge{E}{A}{20}{5}
+\pedge{A}{D}{12}{7}
+\pedge{D}{A}{12}{1}
+\pedge{B}{D}{12}{6}
+\pedge{D}{B}{12}{9}
+\pedge{B}{C}{15}{$-10$}
+\pedge{C}{D}{12}{1}
+\pedge{D}{C}{12}{$-7$}
+\pedge{D}{E}{15}{1}
+\pedge[hl]{E}{A}{20}{}
+\pedge[hl]{A}{B}{15}{}
+\pedge[hl]{B}{C}{15}{}
+\end{tikzpicture}
+\\[1mm]{\small $k=2$: $E$--$A$--$B$--$C$, $z_2=0$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+\node[pn,fill=blue!15,label={[font=\scriptsize]above:end}] (A) at (1,2) {$A$};
+\node[pn,fill=green!20,label={[font=\scriptsize]above:start}] (B) at (3,2) {$B$};
+\node[pn] (E) at (0,0) {$E$};
+\node[pn] (D) at (2,0) {$D$};
+\node[pn] (C) at (4,0) {$C$};
+\pedge{A}{B}{15}{5}
+\pedge{E}{A}{20}{5}
+\pedge{A}{D}{12}{7}
+\pedge{B}{D}{12}{6}
+\pedge{D}{B}{12}{9}
+\pedge{B}{C}{15}{$-10$}
+\pedge{C}{D}{12}{1}
+\pedge{D}{C}{12}{$-7$}
+\pedge{D}{E}{15}{1}
+\pedge[hl]{B}{C}{15}{}
+\pedge[hl]{C}{D}{12}{}
+\pedge[hl]{D}{E}{15}{}
+\pedge[hl]{E}{A}{20}{}
+\end{tikzpicture}
+\\[1mm]{\small $k=3$: $B$--$C$--$D$--$E$--$A$, $z_3=-3$}
+\end{minipage}
+\end{center}
+
+Every $G_k$ contains the negative cycle $C\to D\to C$ (cost $-6$), so the shortest path must be elementary (Question 27). The graphs are small, so the elementary shortest path is found by comparing the costs $\sum w_{ij}$ of the simple paths from $s_k$ to $t_k$ listed in Question 22. The reduced cost of the shortest path is $\bar c = d_k z_k-\bar y_k$:
+
+\begin{center}
+\begin{tabular}{ccccc|cc}
+$k$ & $s_k\to t_k$ & shortest path & $z_k$ & $\bar c = d_k z_k-\bar y_k$ & route in (13) & $\sum w_{ij}$ \\ \hline
+1 & $A\to C$ & $A$--$B$--$C$ & $-5$ & $2\cdot(-5)-0=-10$ & $A$--$D$--$C$ & 0 \\
+2 & $E\to C$ & $E$--$A$--$B$--$C$ & $0$ & $1\cdot 0-0=0$ & $E$--$A$--$B$--$C$ & 0 \\
+3 & $B\to A$ & $B$--$C$--$D$--$E$--$A$ & $-3$ & $3\cdot(-3)-36=-45$ & $B$--$D$--$E$--$A$ & 12
+\end{tabular}
+\end{center}
+
+The current routes of (13) all have reduced cost 0, as basic variables must. For commodity 2 the current route is already the shortest path, so no better route exists. For commodities 1 and 3 the cheap edge $BC$ makes a new route attractive. The most negative reduced cost is $-45$ for $B$--$C$--$D$--$E$--$A$ (commodity 3, route 9), the same result as listing all routes in Question 26. This route is added to the restricted master problem in Question 29.
 
 
 % ---------------------------------------------------------------------------
